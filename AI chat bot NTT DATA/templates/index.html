@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+
+        <!-- NTT DATA BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <span class="brand-mark">AI</span>
+            </div>
+
+            <div class="brand-text">
+
+                <h2>AI Assistant</h2>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- NEW CONVERSATION -->
+
+        <button class="new-chat-btn"
+                onclick="startNewChat()">
+
+            <span>＋</span>
+
+            New conversation
+
+        </button>
+
+
+        <!-- RECENT CONVERSATIONS -->
+
+        <div class="history-section">
+
+            <h3>RECENT CONVERSATIONS</h3>
+
+            <div id="history-list">
+
+                <div class="empty-history">
+                    No conversations yet
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-bottom">
+
+            <div class="about-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <strong>AI Assistant</strong>
+
+             
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================= MAIN AREA ================= -->
+
+    <main class="main-area">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+
+            <div class="conversation-title">
+
+                <span class="header-icon">
+                    🤖
+                </span>
+
+                <div>
+
+                    <h2>
+                        AI Assistant
+                    </h2>
+
+                    <p>
+                        AI Assistant
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button id="clear-chat"
+                    onclick="clearChat()">
+
+                Clear Chat
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- ================= CHAT AREA ================= -->
+
+        <section id="chat-box" class="chat-area">
+            <!-- CENTER WELCOME -->
+            <div class="welcome-screen" id="welcome-screen">
+
+
+                <!-- ROBOT -->
+
+                <div class="welcome-icon">
+
+    <div class="robot-scene">
+
+        <!-- ROBOT -->
+
+        <svg
+            class="robot-svg"
+            width="130"
+            height="150"
+            viewBox="0 0 130 150"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+
+            <!-- Antenna -->
+            <line
+                x1="65"
+                y1="13"
+                x2="65"
+                y2="29"
+                stroke="#45B9EE"
+                stroke-width="4"
+                stroke-linecap="round"
+            />
+
+            <circle
+                cx="65"
+                cy="9"
+                r="6"
+                fill="#45B9EE"
+            />
+
+
+            <!-- Left Ear -->
+            <rect
+                x="10"
+                y="57"
+                width="18"
+                height="38"
+                rx="9"
+                fill="#D77BDB"
+            />
+
+            <rect
+                x="13"
+                y="62"
+                width="12"
+                height="27"
+                rx="6"
+                fill="#B875E8"
+            />
+
+
+            <!-- Right Ear -->
+            <rect
+                x="102"
+                y="57"
+                width="18"
+                height="38"
+                rx="9"
+                fill="#D77BDB"
+            />
+
+            <rect
+                x="105"
+                y="62"
+                width="12"
+                height="27"
+                rx="6"
+                fill="#B875E8"
+            />
+
+
+            <!-- Robot Head -->
+            <rect
+                x="25"
+                y="29"
+                width="80"
+                height="70"
+                rx="23"
+                fill="white"
+                stroke="#B9DDF5"
+                stroke-width="3"
+            />
+
+
+            <!-- Head Highlight -->
+            <path
+                d="M39 35
+                   C45 30 85 30 93 37"
+                stroke="#EEF9FF"
+                stroke-width="5"
+                stroke-linecap="round"
+            />
+
+
+            <!-- Face Screen -->
+            <rect
+                x="34"
+                y="45"
+                width="62"
+                height="43"
+                rx="15"
+                fill="#243F68"
+            />
+
+
+            <!-- Left Eye -->
+            <path
+                d="M46 65
+                   C46 59 52 57 56 62"
+                stroke="#68D2F5"
+                stroke-width="4"
+                stroke-linecap="round"
+            />
+
+
+            <!-- Right Eye -->
+            <path
+                d="M74 62
+                   C78 57 84 59 84 65"
+                stroke="#68D2F5"
+                stroke-width="4"
+                stroke-linecap="round"
+            />
+
+
+            <!-- Smile -->
+            <path
+                d="M57 72
+                   Q65 79 73 72"
+                stroke="#68D2F5"
+                stroke-width="3"
+                stroke-linecap="round"
+                fill="none"
+            />
+
+
+            <!-- Robot Body -->
+            <rect
+                x="42"
+                y="101"
+                width="46"
+                height="32"
+                rx="14"
+                fill="white"
+                stroke="#B9DDF5"
+                stroke-width="3"
+            />
+
+
+            <!-- Body Light -->
+            <rect
+                x="57"
+                y="112"
+                width="16"
+                height="6"
+                rx="3"
+                fill="#4DC5EF"
+            />
+
+        </svg>
+
+
+        <!-- SPEECH BUBBLE -->
+
+        <div class="robot-bubble">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+
+        <!-- SPARKLES -->
+
+        <div class="robot-sparkle sparkle-one">✦</div>
+
+        <div class="robot-sparkle sparkle-two">✦</div>
+
+    </div>
+
+</div>
+
+
+                <!-- MAIN HEADING -->
+
+                <h1>
+    What would you like to ask about today?
+</h1>
+
+<p>
+    I'm your AI Assistant.
+    Ask me about technology, programming, software,
+    or any general question.
+</p>
+
+
+            </div>
+        </section>
+
+
+
+        <!-- ================= INPUT AREA ================= -->
+
+        <div class="input-wrapper">
+
+
+            <div class="input-box">
+
+
+                <!-- TEXT INPUT -->
+
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Ask me anything..."
+                    autocomplete="off"
+                >
+
+
+                <!-- CONTROLS -->
+
+                <div class="input-controls">
+
+
+                    <!-- ASSISTANT -->
+
+                    <div class="assistant-label">
+
+                        <span>
+                            🤖
+                        </span>
+
+                        <span>
+                            AI Assistant
+                        </span>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="input-actions">
+
+
+                        <!-- MICROPHONE -->
+
+                        <button
+    id="mic-button"
+    type="button"
+    onclick="startVoiceInput()"
+    title="Speak your message"
+    aria-label="Voice input"
+>
+    <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="8" y1="22" x2="16" y2="22"></line>
+    </svg>
+</button>
+
+
+                        <!-- SEND -->
+
+                        <button
+                            id="send-button"
+                            type="button"
+                            onclick="sendMessage()"
+                        >
+
+                            Send
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <p class="input-note">
+
+                AI-generated responses may occasionally be inaccurate.
+                Please verify important information.
+
+            </p>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
